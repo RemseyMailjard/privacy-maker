@@ -589,7 +589,7 @@ export default function App() {
                 phones the label would not fit next to the wordmark and controls, so
                 only the colored dot (plus the live percent while downloading) stays
                 visible; the full label remains for assistive tech and on hover. */}
-            {(() => {
+            {!modelLoaded && (() => {
               const statusLabel = modelLoaded
                 ? t.header.ready
                 : modelError

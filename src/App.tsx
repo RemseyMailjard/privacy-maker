@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { DictionaryBar } from './ui/components/DictionaryBar.tsx';
-import { Lock, ShieldCheck, Settings, ArrowRight, Languages, Check, Plus, X, ChevronDown, Info, FileText, Image as ImageIcon, Download, Github, Linkedin, RotateCw, Share } from 'lucide-react';
+import { ShieldCheck, Settings, ArrowRight, Languages, Check, Plus, X, ChevronDown, FileText, Image as ImageIcon, Download, Github, RotateCw, Share } from 'lucide-react';
 import { isImageFile } from '@doccloak/core/dom';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useToast } from './ui/components/Toast.tsx';
@@ -97,7 +97,6 @@ export default function App() {
   const [iosInstallOpen, setIosInstallOpen] = useState(false);
   const [newLabelInput, setNewLabelInput] = useState('');
   const [labelsExpanded, setLabelsExpanded] = useState(false);
-  const [footerTooltipOpen, setFooterTooltipOpen] = useState(false);
   const clearSnapshotRef = useRef<{ text: string; anonymized: string; entities: typeof entities; entries: typeof entries } | null>(null);
   const [downloading, setDownloading] = useState(false);
   const toolRef = useRef<HTMLElement>(null);
@@ -368,9 +367,32 @@ export default function App() {
             >
               <ShieldCheck className={`transition-all duration-200 ${scrolled ? 'w-4 h-4' : 'w-5 h-5'}`} />
             </span>
-            <span className={`font-serif tracking-tight leading-none text-[#242424] font-medium transition-all duration-200 ${scrolled ? 'text-xl' : 'text-2xl'}`}>
-              Privacy Maker
-            </span>
+            <div className="flex flex-col gap-1 min-w-0">
+              <span className={`font-serif tracking-tight leading-none text-[#242424] font-medium transition-all duration-200 ${scrolled ? 'text-xl' : 'text-2xl'}`}>
+                Privacy Maker
+              </span>
+              <span className="flex items-center gap-2 text-xs leading-none text-[#616161]">
+                <a
+                  href="https://www.linkedin.com/in/remseymailjard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#242424] hover:underline"
+                >
+                  door Remsey Mailjard
+                </a>
+                {/* AGPL-3.0 §13: users of the hosted app must be offered the source */}
+                <a
+                  href={`https://github.com/RemseyMailjard/privacy-maker/tree/${__COMMIT_HASH__}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#242424]"
+                  title={`Broncode van deze versie (AGPL-3.0), v${__APP_VERSION__}. Gebaseerd op DocCloak door Witold Łojek`}
+                  aria-label="Broncode van deze versie (AGPL-3.0)"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                </a>
+              </span>
+            </div>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Install app: the one clearly-labeled button for turning this into
@@ -891,53 +913,6 @@ export default function App() {
       <HowItWorks />
       <FAQ />
 
-      {/* Footer */}
-      <footer className="border-t border-[#D1D1D1] bg-[#FFFFFF] px-6 py-5">
-        <div className="max-w-6xl mx-auto flex flex-col items-start gap-3">
-          <div className="flex items-start gap-2.5">
-            <Lock className="w-3.5 h-3.5 text-[#242424] shrink-0 -translate-y-px" />
-            <p className="label-meta text-[#242424] leading-tight">{t.footer.offlineMessage}</p>
-          </div>
-          <a
-            href="https://www.linkedin.com/in/remseymailjard"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label-meta text-[#242424] hover:underline flex items-center gap-2.5 leading-none"
-          >
-            <Linkedin className="w-3.5 h-3.5 shrink-0 -translate-y-px" />
-            <span>Gemaakt door Remsey Mailjard</span>
-          </a>
-          <a
-            href={`https://github.com/RemseyMailjard/privacy-maker/tree/${__COMMIT_HASH__}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label-meta text-[#242424] hover:underline flex items-center gap-2.5 leading-none"
-          >
-            <Github className="w-3.5 h-3.5 shrink-0 -translate-y-px" />
-            <span>Broncode van deze versie (AGPL-3.0)</span>
-          </a>
-          <div className="relative">
-            <button
-              onClick={() => setFooterTooltipOpen(!footerTooltipOpen)}
-              className="label-meta text-[#242424] hover:underline cursor-pointer flex items-center gap-2.5 leading-none text-left"
-            >
-              <Info className="w-3.5 h-3.5 shrink-0 -translate-y-px" />
-              {t.footer.verifyText}
-            </button>
-            {footerTooltipOpen && (
-              <>
-                <div className="fixed inset-0 z-40" onClick={() => setFooterTooltipOpen(false)} />
-                <div className="absolute bottom-full right-0 mb-2 z-50 rounded-md bg-[#0078D4] text-[#FFFFFF] p-3 shadow-[0_8px_16px_rgba(0,0,0,0.24),0_0_2px_rgba(0,0,0,0.2)] max-w-xs">
-                  <p className="text-xs font-sans leading-relaxed">{t.footer.verifyTooltip}</p>
-                </div>
-              </>
-            )}
-          </div>
-          <p className="label-meta text-muted-foreground/80 leading-none mt-2 pt-3 border-t border-[#E1DFDD] w-full">
-            © {new Date().getFullYear()} Privacy Maker v{__APP_VERSION__} ({__COMMIT_HASH__.slice(0, 7)}) · core {__CORE_VERSION__} · Based on DocCloak by Witold Łojek
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

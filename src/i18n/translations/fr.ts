@@ -131,6 +131,7 @@ export const fr: Translations = {
   redactButton: {
     redact: 'Censurer le document',
     redacting: 'Censure en cours...',
+    needsModel: 'Téléchargez d’abord le modèle de détection',
     detectionFailedTitle: 'Échec de la détection',
     detectionFailedBody: "Le modèle n'a pas pu traiter ce texte. Réessayez ou actualisez la page.",
   },

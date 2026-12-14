@@ -135,6 +135,7 @@ export const pl: Translations = {
   redactButton: {
     redact: 'Redaguj dokument',
     redacting: 'Redagowanie...',
+    needsModel: 'Najpierw pobierz model wykrywania',
     detectionFailedTitle: 'Wykrywanie nie powiodło się',
     detectionFailedBody: 'Model nie mógł przetworzyć tego tekstu. Spróbuj ponownie lub odśwież stronę.',
   },

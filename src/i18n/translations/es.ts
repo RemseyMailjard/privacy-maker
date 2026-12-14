@@ -131,6 +131,7 @@ export const es: Translations = {
   redactButton: {
     redact: 'Redactar documento',
     redacting: 'Redactando...',
+    needsModel: 'Descarga primero el modelo de detección',
     detectionFailedTitle: 'Error en la detección',
     detectionFailedBody: 'El modelo no pudo procesar este texto. Inténtelo de nuevo o recargue la página.',
   },

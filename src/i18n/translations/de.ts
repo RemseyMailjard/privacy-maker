@@ -131,6 +131,7 @@ export const de: Translations = {
   redactButton: {
     redact: 'Dokument schwärzen',
     redacting: 'Wird geschwärzt...',
+    needsModel: 'Zuerst das Erkennungsmodell herunterladen',
     detectionFailedTitle: 'Erkennung fehlgeschlagen',
     detectionFailedBody: 'Das Modell konnte diesen Text nicht verarbeiten. Versuchen Sie es erneut oder laden Sie die Seite neu.',
   },

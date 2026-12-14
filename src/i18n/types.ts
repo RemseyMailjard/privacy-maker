@@ -110,6 +110,8 @@ export interface Translations {
   redactButton: {
     redact: string;
     redacting: string;
+    /** Shown on the disabled main button while no detection model is loaded */
+    needsModel: string;
     detectionFailedTitle: string;
     detectionFailedBody: string;
   };

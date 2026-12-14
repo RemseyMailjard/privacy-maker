@@ -615,11 +615,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* Landing: hero + trust band + audience */}
+      {/* Landing: hero + trust band; persuasion sections follow the tool */}
       <Hero onScrollToTool={scrollToTool} />
       <TrustBand />
-      <Features />
-      <Audience />
 
       {/* Main content (the tool) */}
       <main id="tool" ref={toolRef} className="max-w-6xl mx-auto px-6 py-16 scroll-mt-4">
@@ -800,7 +798,9 @@ export default function App() {
                 ? `${t.header.notReady}... ${downloadProgress && downloadProgress.total > 0 ? `${progressPercent}%` : ''}`
                 : anonymizing
                   ? t.redactButton.redacting
-                  : <>{t.redactButton.redact} <ArrowRight className="w-4 h-4" /></>}
+                  : !modelLoaded
+                    ? t.redactButton.needsModel
+                    : <>{t.redactButton.redact} <ArrowRight className="w-4 h-4" /></>}
             </Button>
             {/* Keyboard notation needs no translation; hidden on touch-only devices */}
             <p className="label-meta text-muted-foreground/50 hidden [@media(pointer:fine)]:block">
@@ -832,16 +832,17 @@ export default function App() {
           <button
             onClick={() => setLabelsExpanded(!labelsExpanded)}
             aria-expanded={labelsExpanded}
-            className="w-full flex items-center justify-between px-4 py-3 bg-[#0078D4] text-[#FFFFFF] cursor-pointer hover:bg-[#106EBE] transition-colors duration-150"
+            className="w-full flex items-center justify-between px-4 py-3 border border-[#E1DFDD] bg-[#FFFFFF] text-[#242424] cursor-pointer hover:bg-[#F3F2F1] transition-colors duration-150"
           >
-            <div className="flex items-baseline gap-2">
-              <span className="label-meta text-[#FFFFFF] tracking-[0.15em]">{t.settings.customLabels}</span>
+            {/* Advanced option: quiet styling so it does not compete with the main action */}
+            <div className="flex items-baseline gap-2 min-w-0">
+              <span className="text-sm font-medium text-[#242424]">{t.settings.customLabels}</span>
               {!labelsExpanded && customLabels.length > 0 && (
-                <span className="text-[10px] text-[#FFFFFF]/60 font-mono">{customLabels.join(', ')}</span>
+                <span className="text-xs text-[#616161] truncate">{customLabels.join(', ')}</span>
               )}
             </div>
             <ChevronDown
-              className={`w-4 h-4 text-[#FFFFFF] transition-transform duration-200 ${labelsExpanded ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 text-[#616161] shrink-0 transition-transform duration-200 ${labelsExpanded ? 'rotate-180' : ''}`}
             />
           </button>
           <div
@@ -909,7 +910,9 @@ export default function App() {
         )}
       </main>
 
-      {/* Landing: how it works + FAQ */}
+      {/* Landing: features, audience, how it works + FAQ (below the tool, so users reach it without scrolling past marketing) */}
+      <Features />
+      <Audience />
       <HowItWorks />
       <FAQ />
 

@@ -131,6 +131,7 @@ export const sv: Translations = {
   redactButton: {
     redact: 'Maskera dokument',
     redacting: 'Maskerar...',
+    needsModel: 'Ladda först ner detekteringsmodellen',
     detectionFailedTitle: 'Identifieringen misslyckades',
     detectionFailedBody: 'Modellen kunde inte bearbeta den här texten. Försök igen eller ladda om sidan.',
   },

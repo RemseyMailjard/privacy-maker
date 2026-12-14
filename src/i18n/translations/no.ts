@@ -131,6 +131,7 @@ export const no: Translations = {
   redactButton: {
     redact: 'Maskér dokument',
     redacting: 'Maskerer...',
+    needsModel: 'Last ned gjenkjenningsmodellen først',
     detectionFailedTitle: 'Gjenkjenning mislyktes',
     detectionFailedBody: 'Modellen kunne ikke behandle denne teksten. Prøv igjen eller last siden på nytt.',
   },
